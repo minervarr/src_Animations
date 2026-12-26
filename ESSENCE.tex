@@ -1,0 +1,24 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage[margin=2.2cm]{geometry}\usepackage{enumitem}
+\newcommand{\code}[1]{\texttt{#1}}
+\title{src\_EnglishAnimations --- what is essential}\author{Minervarr}\date{2026-12-26}
+\begin{document}\maketitle
+\section{What the repository contains}
+\begin{itemize}[nosep]
+\item \code{educationEnglish/scenes/fibonacci.py} (88 lines, Python): the Manim scenes \code{FibonacciSpiral} (parametrized golden spiral: squares, arcs, a following camera, the ratio $F(n+1)/F(n)$ converging to $\varphi$) and the variant \code{FibonacciShort}.
+\item \code{educationEnglish/pyproject.toml}, \code{.python-version}, \code{uv.lock}: the single dependency of that code (\code{manim>=0.22.1}, Python 3.12) and its lock. The lock stays because it pins exactly the dependencies of the kept scene code.
+\item \code{LICENSE} (AGPL-3.0), \code{.gitignore}.
+\end{itemize}
+
+\section{Decision: the scene sources are the product}
+This project is not an engine or a protocol: the product is the content, educational animations that are rendered into videos. The scene files are that content, written as code, and nothing in them is a reusable library for another application. Per the philosophy ``essential'' is what another project needs to embed; here that is the scenes plus the dependency declaration needed to run them. Emptying \code{src\_} would be destructive and would remove the product itself, so the scenes stay and this file records the boundary.
+
+\section{What was moved out}
+\code{render.sh} (parallel \code{uv run manim} helper, a build/run script) moved to \code{test\_EnglishAnimations/render/render.sh}; it now changes into this repository's \code{educationEnglish} project by itself. Documentation (README, manual, setup card) is in \code{doc\_EnglishAnimations}. Tests are in \code{test\_EnglishAnimations}. Rendered output (\code{media/}, \code{renders/}), \code{.venv/} and caches are ignored and never versioned.
+
+\section{Platforms}
+None: Python 3.12 and \code{uv} on any desktop OS. No platform repo exists or is justified (videos are rendered offline, there is no public application).
+
+\section{Proposal (C++ port, not done)}
+Python is the content language of Manim, so the scenes cannot become C++ without leaving Manim. Inventory for a later decision: (1) keep the scenes in Python as content (recommended, they are data-like); (2) if the goal is C++ everywhere, the only reusable logic is the layout of the Fibonacci squares (\code{\_layout}, \code{\_arc}, about 30 lines of geometry) which a C++ renderer on the Vulkan canvas engines of this workspace could draw; that would be a new project, not a port.
+\end{document}

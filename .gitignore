@@ -21,3 +21,5 @@ local.properties
 compile_commands.json
 .cache/
 .clangd
+.pytest_cache/
+renders/
